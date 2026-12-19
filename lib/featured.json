@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Chicken Biryani",
+    "image": "/images/featured/chicken-biryani.jpg"
+  },
+  {
+    "name": "Chicken Tandoori",
+    "image": "/images/featured/chicken-tandoori.jpg"
+  },
+  {
+    "name": "Chicken Tikka",
+    "image": "/images/featured/chicken-tikka.jpg"
+  },
+  {
+    "name": "Seekh Kebab",
+    "image": "/images/featured/seekh-kebab.jpg"
+  },
+  {
+    "name": "Chicken Curry",
+    "image": "/images/featured/chicken-curry.jpg"
+  },
+  {
+    "name": "Butter Chicken",
+    "image": "/images/featured/butter-chicken.jpg"
+  },
+  {
+    "name": "Chicken Tikka Masala",
+    "image": "/images/featured/chicken-tikka-masala.jpg"
+  },
+  {
+    "name": "Garlic Naan",
+    "image": "/images/featured/garlic-naan.jpg"
+  },
+  {
+    "name": "Naan",
+    "image": "/images/featured/naan.jpg"
+  },
+  {
+    "name": "Mango Lassi",
+    "image": "/images/featured/mango-lassi.jpg"
+  },
+  {
+    "name": "Mango Juice",
+    "image": "/images/featured/mango-juice.jpg"
+  },
+  {
+    "name": "Soft Drink",
+    "image": "/images/featured/soft-drink.jpg"
+  }
+]
