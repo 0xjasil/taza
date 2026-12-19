@@ -16,14 +16,13 @@ const FEATURED = featuredJson as FeaturedItem[];
 function Hero() {
   return (
     <section className="hero" id="top" aria-label="Taza Mandi">
-      <img className="hero-media" src="/video/poster.jpg" alt="" aria-hidden="true" />
+      <img className="hero-media" src="/video/poster.jpg" alt="" aria-hidden="true" loading="eager" fetchPriority="high" decoding="async" width={1920} height={1080} />
       <div className="hero-scrim" aria-hidden="true" />
       <div className="hero-content">
         <div className="hero-copy">
           <h1 className="hero-eyebrow">Authentic Mandi Restaurant</h1>
           <p className="hero-title">
-            Chicken, beef &amp; <span className="nowrap">Al-Faham</span>,{" "}
-            <span className="nowrap">slow-cooked</span> in Kottakkal &amp; Tirur
+            The True Essence of Mandi Delights Kottakkal | Tirur
           </p>
         </div>
       </div>
@@ -54,7 +53,7 @@ function FeaturedSection() {
             {FEATURED.map((item) => (
               <article key={item.name} className="menu-card" role="listitem">
                 <span className="menu-card-img">
-                  <img src={item.image} alt={item.name} loading="lazy" width={240} height={240} />
+                  <img src={item.image} alt={item.name} loading="lazy" decoding="async" width={240} height={240} />
                 </span>
                 <span className="menu-card-name">{item.name}</span>
               </article>
@@ -87,7 +86,7 @@ function CoverSection({
 }) {
   return (
     <section className="cover-section" id={id} aria-label={heading}>
-      <img className="cover-bg" src={image} alt="" aria-hidden="true" loading="lazy" />
+      <img className="cover-bg" src={image} alt="" aria-hidden="true" loading="lazy" decoding="async" width={1920} height={1080} />
       <div className="cover-scrim" aria-hidden="true" />
       <div className="cover-inner">
         <div className={`cover-panel align-${align}`}>
@@ -124,7 +123,7 @@ function SplitSection({
       <div className="container">
         <div className={`split-inner${reversed ? " reversed" : ""}`}>
           <div className="split-media">
-            <img src={image} alt={alt} loading="lazy" />
+            <img src={image} alt={alt} loading="lazy" decoding="async" width={800} height={600} />
           </div>
           <div className="split-copy">
             <div className="split-copy-inner">
@@ -179,7 +178,7 @@ function DrinksCards() {
           {DRINKS.map((drink) => (
             <li key={drink.src} className="img-card">
               <div className="card-media">
-                <img src={drink.src} alt={drink.alt} loading="lazy" />
+                <img src={drink.src} alt={drink.alt} loading="lazy" decoding="async" width={400} height={300} />
               </div>
             </li>
           ))}
@@ -197,7 +196,7 @@ function CateringCards() {
           {CATERING_CARDS.map((card) => (
             <li key={card.title} className="img-card catering-card">
               <div className="card-media">
-                <img src={card.image} alt={card.title} loading="lazy" />
+                <img src={card.image} alt={card.title} loading="lazy" decoding="async" width={400} height={300} />
               </div>
               <div className="card-copy">
                 <h3 className="card-title">{card.title}</h3>
@@ -234,7 +233,7 @@ function GallerySection({ onOpen }: { onOpen: (index: number) => void }) {
             aria-label={`View: ${image.alt}`}
             onClick={() => onOpen(index)}
           >
-            <img src={image.src} alt={image.alt} loading="lazy" />
+            <img src={image.src} alt={image.alt} loading="lazy" decoding="async" width={400} height={300} />
           </button>
         ))}
       </div>
@@ -270,7 +269,7 @@ function Lightbox({
       <button type="button" className="lightbox-nav prev" aria-label="Previous image" onClick={onPrev}>
         <ChevronLeft />
       </button>
-      <img className="lightbox-img" src={image.src} alt={image.alt} />
+      <img className="lightbox-img" src={image.src} alt={image.alt} loading="eager" decoding="async" width={1200} height={900} />
       <button type="button" className="lightbox-nav next" aria-label="Next image" onClick={onNext}>
         <ChevronRight />
       </button>
@@ -612,7 +611,7 @@ function LocationsSection() {
               src={location.mapEmbed}
               style={{ border: 0 }}
               allowFullScreen
-              loading="eager"
+              loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>

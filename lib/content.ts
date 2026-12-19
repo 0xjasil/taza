@@ -157,7 +157,7 @@ export const NAV_LINKS = [
   { label: "Menu", href: "/menu" },
   { label: "Our Story", href: "/#story" },
   { label: "Gallery", href: "/#gallery" },
-  { label: "Reservations", href: "/#reserve" },
+  { label: "Locations", href: "/#locations" },
 ];
 
 export const MORE_LINKS = [

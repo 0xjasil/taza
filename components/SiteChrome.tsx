@@ -64,29 +64,27 @@ export function Header() {
     <>
       <header className={`site-header${scrolled ? " is-solid" : ""}`}>
         <div className="nav-inner">
-          <button type="button" className="mobile-menu-btn" aria-label="Open navigation menu" onClick={() => setMenuOpen(true)}>
-            <span />
-            <span />
-            <span />
-          </button>
-
           <a href={homeHref(pathname, "#top")} className="nav-logo" aria-label="Taza Mandi home">
             <img
               src="/images/logo-taza-white.png"
               alt="Taza Mandi"
-              className={`logo-img${scrolled ? "" : " is-visible"}`}
+              loading="eager"
+              decoding="async"
+              className={`logo-img logo-white${scrolled ? "" : " is-visible"}`}
               aria-hidden={scrolled}
             />
             <img
               src="/images/logo-taza-gold.png"
               alt=""
-              className={`logo-img${scrolled ? " is-visible" : ""}`}
+              loading="eager"
+              decoding="async"
+              className={`logo-img logo-gold${scrolled ? " is-visible" : ""}`}
               aria-hidden={!scrolled}
             />
           </a>
 
           <div className="nav-right">
-            <div className="nav-pill">
+            <nav className="nav-pill" aria-label="Primary navigation">
               <ul className="nav-list">
                 {NAV_LINKS.map((link) => {
                   const isActive = link.href === pathname;
@@ -126,8 +124,18 @@ export function Header() {
                   </div>
                 </li>
               </ul>
-            </div>
+            </nav>
+
+            <a className="nav-cta" href={homeHref(pathname, "#reserve")}>
+              Reserve a Table
+            </a>
           </div>
+
+          <button type="button" className="mobile-menu-btn" aria-label="Open navigation menu" onClick={() => setMenuOpen(true)}>
+            <span />
+            <span />
+            <span />
+          </button>
 
           <a className="mobile-header-cta" href={homeHref(pathname, "#locations")}>
             Branches
@@ -146,7 +154,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
     <div className="mobile-menu" role="dialog" aria-modal="true" aria-label="Navigation menu">
       <div className="mobile-menu-head">
         <a href={homeHref(pathname, "#top")} className="mobile-logo" aria-label="Taza Mandi home" onClick={onClose}>
-          <img src="/images/logo-taza-gold.png" alt="Taza Mandi" />
+          <img src="/images/logo-taza-gold.png" alt="Taza Mandi" loading="eager" decoding="async" />
         </a>
         <button type="button" className="icon-btn" aria-label="Close navigation menu" onClick={onClose}>
           <CloseIcon />
@@ -200,8 +208,7 @@ export function InfoBar() {
           ))}
         </div>
         <p className="order-note">
-          <span className="order-note-title">Two branches on SH 71</span>{" "}
-          <span className="order-note-services">Reservations required · All you can eat · Happy-hour food · Private dining room</span>
+          <span className="order-note-title">Two branches on SH 71</span>
         </p>
       </div>
     </div>

@@ -26,7 +26,7 @@ export default function MenuClient() {
 
       <main id="main">
         <section className="menu-hero" aria-labelledby="menu-title">
-          <img className="menu-hero-media" src="/images/rewards.jpg" alt="" aria-hidden="true" />
+          <img className="menu-hero-media" src="/images/rewards.jpg" alt="" aria-hidden="true" loading="eager" fetchPriority="high" decoding="async" width={1920} height={1080} />
           <div className="menu-hero-scrim" aria-hidden="true" />
           <div className="menu-hero-inner">
             <p className="menu-hero-eyebrow">Taza Mandi</p>
@@ -70,7 +70,7 @@ export default function MenuClient() {
                 <li key={item.name} className="menu-item">
                   {item.image && (
                     <span className="menu-item-img">
-                      <img src={item.image} alt={item.name} loading="lazy" width={320} height={240} />
+                                             <img src={item.image} alt={item.name} loading="lazy" decoding="async" width={320} height={240} />
                     </span>
                   )}
                   <div className="menu-item-body">

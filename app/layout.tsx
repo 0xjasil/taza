@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import IntroPreloader from "@/components/IntroPreloader";
+import ImageFallback from "@/components/ImageFallback";
+import SmoothScroll from "@/components/SmoothScroll";
 
 export const metadata: Metadata = {
   title: "Taza Mandi | Authentic Mandi Restaurant in Kottakkal & Tirur",
@@ -20,7 +23,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <IntroPreloader />
+        <ImageFallback />
+        <SmoothScroll />
+        {children}
+      </body>
     </html>
   );
 }
