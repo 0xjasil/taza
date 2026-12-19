@@ -181,10 +181,10 @@ export const FOOTER_LINKS = [
 ];
 
 export const FOOTER_FOOD_LINKS = [
-  { label: "Mandi plates", href: "/menu#mandi" },
-  { label: "Chicken & Al-Faham", href: "/menu#alfaham" },
-  { label: "Mandi rice", href: "/menu#mandi-rice" },
-  { label: "Sides & sauces", href: "/menu#extras" },
+  { label: "Mandi", href: "/menu#mandi" },
+  { label: "Kuzhi Mandi", href: "/menu#kuzhi-mandi" },
+  { label: "Taza Sp Mandi", href: "/menu#mandi" },
+  { label: "Al-Faham", href: "/menu#mandi" },
 ];
 
 export const FOOTER_DRINK_LINKS = [
@@ -196,10 +196,12 @@ export const FOOTER_DRINK_LINKS = [
 
 export type MenuItem = {
   name: string;
-  description: string;
+  description?: string;
+  image?: string;
   price?: number;
   variants?: { label: string; price: number }[];
   tag?: string;
+  featured?: boolean;
 };
 
 export type MenuCategory = {
@@ -209,156 +211,190 @@ export type MenuCategory = {
   items: MenuItem[];
 };
 
-export const MENU_POPULAR: { name: string; image: string; price: number | null }[] = [
-  { name: "Chicken Mandi", image: "/images/menu/chicken-mandi.jpg", price: null },
-  { name: "Beef Mandi", image: "/images/menu/beef-mandi.jpg", price: null },
-  { name: "Honey Pepper Al-Faham Mandi", image: "/images/menu/honey-pepper-alfaham-mandi.jpg", price: null },
-  { name: "Mojito", image: "/images/menu/mojito.jpg", price: 70 },
-];
-
 export const MENU_CATEGORIES: MenuCategory[] = [
   {
     id: "mandi",
-    title: "Mandi plates",
-    note: "Slow-cooked meat served over fragrant Mandi rice. Portion prices vary by branch — call your branch to confirm.",
+    title: "Mandi",
+    note: "Kottakkal · Puthoor menu. Prices are for Quarter, Half and Full portions.",
     items: [
       {
-        name: "Chicken Mandi",
-        description: "Juicy chicken cooked in traditional Mandi style, served with aromatic Mandi rice.",
-        tag: "Most ordered",
+        name: "Taza Sp Mandi",
+        image: "/images/menu/taza-sp-mandi.jpg",
+        featured: true,
+        tag: "House special",
+        variants: [
+          { label: "Quarter", price: 170 },
+          { label: "Half", price: 330 },
+          { label: "Full", price: 650 },
+        ],
       },
       {
-        name: "Beef Mandi",
-        description: "Tender beef slow-cooked with warm spices, served over fragrant Mandi rice.",
-        tag: "Guest favourite",
+        name: "Chicken Mandi",
+        image: "/images/menu/chicken-mandi.jpg",
+        tag: "Most ordered",
+        variants: [
+          { label: "Quarter", price: 160 },
+          { label: "Half", price: 300 },
+          { label: "Full", price: 600 },
+        ],
       },
       {
         name: "Mutton Mandi",
-        description: "Soft mutton cooked in Mandi spices and served with aromatic rice.",
+        image: "/images/menu/mutton-mandi.jpg",
+        variants: [
+          { label: "Quarter", price: 300 },
+          { label: "Half", price: 600 },
+          { label: "Full", price: 1200 },
+        ],
       },
       {
-        name: "Kuzhi Mandi",
-        description: "Our house Kuzhi Mandi: spiced meat and Mandi rice slow-cooked in a traditional pot.",
-        tag: "Must try",
-      },
-      {
-        name: "Jellikettu Mandi",
-        description: "A special shareable Mandi platter, loaded with spiced meat and fragrant rice.",
-      },
-      {
-        name: "Cashew Al-Faham Mandi",
-        description: "Flame-grilled Al-Faham chicken topped with roasted cashew and served with Mandi rice.",
-      },
-      {
-        name: "Honey Pepper Al-Faham Mandi",
-        description: "Al-Faham chicken glazed with honey and cracked pepper, served with Mandi rice.",
+        name: "Beef Mandi",
+        image: "/images/menu/beef-mandi.jpg",
         tag: "Guest favourite",
+        variants: [
+          { label: "Quarter", price: 200 },
+          { label: "Half", price: 380 },
+          { label: "Full", price: 750 },
+        ],
       },
       {
-        name: "Chicken Green Mandi",
-        description: "Chicken in a fresh green masala, served with fragrant Mandi rice.",
+        name: "Al-Faham Mandi",
+        image: "/images/menu/alfaham-mandi.jpg",
+        variants: [
+          { label: "Quarter", price: 170 },
+          { label: "Half", price: 330 },
+          { label: "Full", price: 650 },
+        ],
       },
       {
-        name: "Shawaya Mandi",
-        description: "Char-grilled Shawaya chicken served with fragrant Mandi rice.",
+        name: "Mandi Chicken Piece",
+        image: "/images/menu/mandi-chicken-piece.jpg",
+        variants: [
+          { label: "Quarter", price: 90 },
+          { label: "Half", price: 180 },
+          { label: "Full", price: 360 },
+        ],
+      },
+      {
+        name: "Mandi Beef Piece",
+        image: "/images/menu/mandi-beef-piece.jpg",
+        variants: [
+          { label: "Quarter", price: 130 },
+          { label: "Half", price: 260 },
+          { label: "Full", price: 500 },
+        ],
+      },
+      {
+        name: "Mandi Mutton Piece",
+        image: "/images/menu/mandi-mutton-piece.jpg",
+        variants: [
+          { label: "Quarter", price: 230 },
+          { label: "Half", price: 460 },
+          { label: "Full", price: 920 },
+        ],
+      },
+      {
+        name: "Al-Faham Piece",
+        image: "/images/menu/alfaham-piece.jpg",
+        variants: [
+          { label: "Quarter", price: 100 },
+          { label: "Half", price: 200 },
+          { label: "Full", price: 400 },
+        ],
+      },
+      {
+        name: "Mandi Rice",
+        image: "/images/menu/mandi-rice.jpg",
+        variants: [
+          { label: "Quarter", price: 80 },
+          { label: "Half", price: 160 },
+          { label: "Full", price: 300 },
+        ],
       },
     ],
   },
   {
-    id: "alfaham",
-    title: "Chicken & Al-Faham Only",
-    note: "Flame-grilled portions without rice. Choose Half, 3/4 or Full.",
+    id: "kuzhi-mandi",
+    title: "Kuzhi Mandi",
+    note: "Tirur menu. Slow-cooked in a traditional pot. Prices are for Qtr, Half, 3/4 and Full portions.",
     items: [
       {
-        name: "Mandi Chicken Only",
-        description: "Chicken cooked in traditional Mandi style.",
+        name: "Chicken Kuzhimandi",
+        image: "/images/menu/chicken-kuzhimandi.jpg",
         tag: "Most ordered",
         variants: [
-          { label: "Half", price: 240 },
-          { label: "3/4", price: 350 },
-          { label: "Full", price: 450 },
+          { label: "Qtr", price: 170 },
+          { label: "Half", price: 330 },
+          { label: "3/4", price: 490 },
+          { label: "Full", price: 650 },
         ],
       },
       {
-        name: "Normal Al-Faham Only",
-        description: "Classic Al-Faham chicken, perfectly grilled.",
+        name: "Beef Kuzhimandi",
+        image: "/images/menu/beef-kuzhimandi.jpg",
         variants: [
-          { label: "Half", price: 280 },
-          { label: "3/4", price: 420 },
-          { label: "Full", price: 540 },
+          { label: "Qtr", price: 220 },
+          { label: "Half", price: 430 },
+          { label: "3/4", price: 620 },
+          { label: "Full", price: 800 },
         ],
       },
       {
-        name: "Pepper Al-Faham Only",
-        description: "Al-Faham chicken marinated with black pepper.",
-        tag: "Must try",
+        name: "Beef Ribs Kuzhi Mandi",
+        image: "/images/menu/beef-ribs-kuzhi-mandi.jpg",
         variants: [
-          { label: "Half", price: 280 },
-          { label: "3/4", price: 420 },
-          { label: "Full", price: 540 },
+          { label: "Qtr", price: 220 },
+          { label: "Half", price: 430 },
+          { label: "3/4", price: 620 },
+          { label: "Full", price: 800 },
         ],
       },
       {
-        name: "Honey Al-Faham Only",
-        description: "Sweet and savoury Al-Faham chicken with honey glaze.",
+        name: "Mutton Kuzhi Mandi",
+        image: "/images/menu/mutton-kuzhi-mandi.jpg",
         variants: [
-          { label: "Half", price: 280 },
-          { label: "3/4", price: 420 },
-          { label: "Full", price: 540 },
+          { label: "Qtr", price: 340 },
+          { label: "Half", price: 670 },
+          { label: "3/4", price: 990 },
+          { label: "Full", price: 1300 },
         ],
       },
       {
-        name: "Peri Peri Al-Faham Only",
-        description: "Spicy Peri Peri flavoured Al-Faham chicken.",
-        tag: "Spicy",
+        name: "Al-Faham Kuzhimandi",
+        image: "/images/menu/alfaham-kuzhimandi.jpg",
         variants: [
-          { label: "Half", price: 280 },
-          { label: "3/4", price: 420 },
-          { label: "Full", price: 540 },
+          { label: "Qtr", price: 200 },
+          { label: "Half", price: 390 },
+          { label: "3/4", price: 570 },
+          { label: "Full", price: 750 },
         ],
       },
       {
-        name: "Honey Chilli Al-Faham Only",
-        description: "Al-Faham chicken with a sweet and spicy honey chilli sauce.",
+        name: "Jellikkettu Kuzhimandi",
+        image: "/images/menu/jellikkettu-kuzhimandi.jpg",
         variants: [
-          { label: "Half", price: 280 },
-          { label: "3/4", price: 420 },
-          { label: "Full", price: 540 },
+          { label: "Qtr", price: 220 },
+          { label: "Half", price: 430 },
+          { label: "3/4", price: 620 },
+          { label: "Full", price: 800 },
         ],
       },
-      {
-        name: "Jallikkattu Al-Faham Only",
-        description: "Spicy and flavourful Jallikkattu style Al-Faham chicken.",
-        tag: "Spicy",
-        variants: [
-          { label: "Half", price: 310 },
-          { label: "3/4", price: 470 },
-          { label: "Full", price: 580 },
-        ],
-      },
-    ],
-  },
-  {
-    id: "mandi-rice",
-    title: "Mandi Rice Only",
-    note: "Fragrant Mandi rice, cooked the traditional way. Add a chicken or Al-Faham portion to make a full plate.",
-    items: [
       {
         name: "Mandi Rice Only",
-        description: "Flavourful aromatic rice, traditionally cooked for Mandi.",
+        image: "/images/menu/mandi-rice.jpg",
         variants: [
-          { label: "Qtr", price: 110 },
-          { label: "Half", price: 200 },
-          { label: "3/4", price: 300 },
-          { label: "Full", price: 400 },
+          { label: "Qtr", price: 90 },
+          { label: "Half", price: 180 },
+          { label: "3/4", price: 270 },
+          { label: "Full", price: 350 },
         ],
       },
     ],
   },
   {
     id: "drinks",
-    title: "Drinks",
-    note: "Fresh juices and coolers to finish your meal.",
+    title: "Drinks & Extras",
+    note: "Fresh juices, coolers and sauces from our online menu.",
     items: [
       {
         name: "Lime",
@@ -379,21 +415,7 @@ export const MENU_CATEGORIES: MenuCategory[] = [
         name: "Mojito",
         description: "Classic Mojito, a refreshing mint and lime drink.",
         price: 70,
-      },
-    ],
-  },
-  {
-    id: "extras",
-    title: "Sides & Sauces",
-    note: "Little extras for the table.",
-    items: [
-      {
-        name: "Mayonnaise",
-        description: "Creamy classic mayonnaise sauce.",
-        variants: [
-          { label: "Small", price: 20 },
-          { label: "Large", price: 30 },
-        ],
+        image: "/images/menu/mojito.jpg",
       },
     ],
   },

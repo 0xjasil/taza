@@ -190,16 +190,17 @@ export function InfoBar() {
           {LOCATIONS.map((location) => (
             <a
               key={location.id}
-              className="btn btn-amber"
+              className="branch-call"
               href={location.phoneHref}
               aria-label={`Call Taza Mandi ${location.shortName} at ${location.phone}`}
             >
-              {location.shortName} · {location.phone}
+              <span className="branch-call-label">{location.shortName}</span>
+              <span className="branch-call-phone">{location.phone}</span>
             </a>
           ))}
         </div>
         <p className="order-note">
-          <strong>Two branches on SH 71</strong>
+          <span className="order-note-title">Two branches on SH 71</span>{" "}
           <span className="order-note-services">Reservations required · All you can eat · Happy-hour food · Private dining room</span>
         </p>
       </div>

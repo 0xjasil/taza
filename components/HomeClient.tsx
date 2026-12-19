@@ -433,7 +433,7 @@ const FAQS: { question: string; answer: ReactNode }[] = [
             : A range of beef preparations seasoned with warm Mandi spices.
           </li>
           <li>
-            <a href="/menu#alfaham">
+            <a href="/menu#mandi">
               <strong>Al-Faham</strong>
             </a>
             : Flame-grilled chicken with a bold, savoury finish.
