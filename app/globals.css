@@ -36,6 +36,10 @@ html {
   scroll-behavior: auto;
   background: var(--bg);
   -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  /* Fallback for browsers without overflow: clip */
+  overflow-x: hidden;
 }
 
 body {
@@ -49,6 +53,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+/* clip does not create a scroll container, so position: sticky keeps working */
+@supports (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: clip;
+  }
 }
 
 body.no-scroll {
@@ -304,8 +316,17 @@ html.lenis body {
 .lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
 .lenis.lenis-stopped {
   overflow: hidden;
+}
+html.lenis.lenis-stopped body {
+  overflow: hidden;
+}
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
 }
 
 /* Lazy background images */
@@ -608,6 +629,8 @@ html.lenis body {
   flex-direction: column;
   padding: 16px 24px 32px;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   background: var(--bg);
 }
 
@@ -702,6 +725,7 @@ html.lenis body {
 
 .hero {
   position: relative;
+  height: min(752px, calc(100vh - 204px));
   height: min(752px, calc(100svh - 204px));
   min-height: 480px;
   overflow: hidden;
@@ -968,6 +992,7 @@ html.lenis body {
   line-height: 1.375;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 /* ------------------------------------------------------------------ */
@@ -1417,6 +1442,8 @@ html.lenis body {
   padding-inline: 16px;
   scroll-padding-inline: 16px;
   scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
@@ -1470,6 +1497,7 @@ html.lenis body {
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
+  line-clamp: 4;
 }
 
 .review-toggle {
@@ -2350,6 +2378,7 @@ html.lenis body {
   padding: 20px;
   background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 .order-modal {
@@ -2712,6 +2741,7 @@ html.lenis body {
   }
 
   .hero {
+    height: clamp(500px, 76vh, 640px);
     height: clamp(500px, 76svh, 640px);
     min-height: 0;
   }
@@ -3023,6 +3053,7 @@ html.lenis body {
 
 .menu-hero {
   position: relative;
+  height: min(752px, calc(100vh - 204px));
   height: min(752px, calc(100svh - 204px));
   min-height: 480px;
   overflow: hidden;
@@ -3090,6 +3121,7 @@ html.lenis body {
   border-block: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(13, 13, 13, 0.96);
   backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .menu-tabs {
@@ -3357,6 +3389,7 @@ html.lenis body {
 
 @media (max-width: 767px) {
   .menu-hero {
+    height: clamp(500px, 76vh, 640px);
     height: clamp(500px, 76svh, 640px);
     min-height: 0;
   }

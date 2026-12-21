@@ -16,6 +16,17 @@ export default function ImageFallback() {
     };
     document.addEventListener("error", errorHandler, true);
 
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll("[data-bg]").forEach((el) => {
+        const url = (el as HTMLElement).dataset.bg;
+        if (url) {
+          (el as HTMLElement).style.backgroundImage = `url(${url})`;
+          el.classList.add("bg-loaded");
+        }
+      });
+      return () => document.removeEventListener("error", errorHandler, true);
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
